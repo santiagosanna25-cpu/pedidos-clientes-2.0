@@ -67,39 +67,10 @@ h2{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .zoom small{color:rgba(255,255,255,.7);font:13px system-ui,sans-serif}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
 
-:root{--bg:#f7f4ed;--surface:#fff;--surface-2:#f0eadc;--border:#e5ddce;--text:#25231e;--muted:#706b60;--accent:#a96f16;--on-accent:#fff}
-body{background:var(--bg);font:17px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:126px}
-.wrap{max-width:760px;padding:0 18px}
-header{padding:24px 0 18px}.brand{gap:16px}.logo{width:76px;height:76px;border-radius:18px}
-h1{font:800 34px/1.05 system-ui,sans-serif;letter-spacing:-1px}
-header p{font-size:15px;line-height:1.45}
-header .price-note{display:inline-block;background:#f1e5cb;color:#80520d;border-radius:9px;padding:7px 10px;font-style:normal;font-weight:650}
-.intro{margin:8px 0 20px;padding:15px 16px;background:#eee7d9;border:1px solid #e4dac8;border-radius:16px;color:#514938}
-.intro strong{display:block;font-size:17px;margin-bottom:3px;color:#30291e}
-label{font-size:15px;font-weight:750;color:var(--text);margin:18px 0 7px}
-input,textarea{font-size:17px;padding:14px 15px;border:1.5px solid var(--border);border-radius:13px}
-h2{font:800 22px/1.2 system-ui,sans-serif;margin:28px 0 12px;padding:0 0 10px;border:0;display:flex;align-items:center;gap:10px}
-h2:after{content:"";height:2px;background:#d9c49e;flex:1}
-.row{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin:0 0 10px;gap:10px;box-shadow:0 2px 8px rgba(50,35,10,.035)}
-.prod-info{gap:13px}.prod-img{width:76px;height:76px;border-radius:13px}
-.row .n{font:750 16px/1.25 system-ui,sans-serif}.row .p{font:700 16px system-ui,sans-serif;color:#8a5a10;margin-top:5px}
-.row .desc{display:block;color:var(--muted);font:14px/1.35 system-ui,sans-serif;margin-top:5px;max-width:390px}
-.ctl{gap:5px}.ctl .qty{width:42px;height:46px;font-size:18px;padding:0}
-.ctl button{width:44px;height:46px;border-radius:12px;background:#f3ead8;border:1px solid #e4d4b7;color:#68440d;font-size:25px}
-.sab{height:auto;min-height:46px;padding:9px 12px;border-radius:12px;background:#f8f1e4;color:#81530e;font-size:13px;white-space:normal;max-width:130px}
-.sab.on{background:var(--accent);color:#fff}
-.bar{background:rgba(255,255,255,.97);backdrop-filter:blur(12px);box-shadow:0 -5px 20px rgba(40,30,10,.08);padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px))}
-.bar .wrap{max-width:760px}.tot{font-size:14px;font-weight:650}.tot b{font:800 23px system-ui,sans-serif}
-.wa{min-height:52px;height:auto;padding:12px 18px;border-radius:14px;background:#247a43;color:white;font:800 16px system-ui,sans-serif;box-shadow:0 3px 0 #185c30}
-#msg{font-size:15px;font-weight:650}.sheet{max-width:760px}.sheet h3{font:800 22px system-ui,sans-serif}
-.sheet .row{border-radius:12px}#nota{min-height:90px}
-@media(max-width:420px){
-.wrap{padding:0 13px}.logo{width:66px;height:66px}h1{font-size:29px}
-.row{padding:11px 9px;gap:7px}.prod-img{width:64px;height:64px}.prod-info{gap:9px}
-.row .n{font-size:15px}.row .desc{font-size:12.5px}
-.ctl{gap:3px}.ctl button{width:37px;height:43px}.ctl .qty{width:34px;height:43px}
-.sab{max-width:105px;padding:8px;font-size:12px}.wa{padding:11px 13px;font-size:14px}
-}
+.row .desc{display:block;color:var(--muted);font:13px/1.35 system-ui,sans-serif;margin-top:4px;max-width:360px}
+.help{margin:4px 0 18px;font:13px system-ui,sans-serif}
+.help summary{display:inline-block;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0}
+.help p{margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);line-height:1.45}
 </style>
 </head>
 <body>
@@ -114,7 +85,7 @@ h2:after{content:"";height:2px;background:#d9c49e;flex:1}
       </div>
     </div>
   </header>
-  <div class="intro"><strong>¡Hacé tu pedido de forma fácil!</strong>Elegí los productos y las cantidades con los botones + y −. Al terminar, tocá “Enviar por WhatsApp”.</div>
+  <details class="help"><summary>¿No sabés hacer el pedido?</summary><p>Elegí los productos que necesitás. Tocá el botón + para sumar unidades y − para quitar. En los productos con sabores, entrá en “Elegir sabores” y marcá las cantidades. Cuando termines, escribí tu nombre y tocá “Enviar por WhatsApp”. Se abrirá WhatsApp con el pedido listo para enviar.</p></details>
   <label for="nombre">Nombre del cliente o comercio</label>
   <input id="nombre" autocomplete="name" placeholder="Escribí tu nombre o el de tu negocio">
   <div id="list"></div>
