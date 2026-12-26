@@ -202,71 +202,7 @@ function render(){
       :'<div class="ctl"><button data-k="'+x.ix[0]+'" data-d="-1" aria-label="Quitar uno">−</button><input class="qty" type="number" min="0" step="1" inputmode="numeric" aria-label="Cantidad de '+x.n+'" data-qty="'+x.ix[0]+'" value="'+n+'"><button data-k="'+x.ix[0]+'" data-d="1" aria-label="Agregar uno">+</button></div>';
     const src=IMG[x.n]||IMG[x.n.split(" - ")[0]];
     const img=src?'<img class="prod-img" src="'+src+'" alt="'+x.n+'" data-zoom="'+x.n+'">':'<span class="prod-img" aria-hidden="true" style="display:grid;place-items:center;font-size:30px">🧀</span>';
-    return '<div class="row"><div class="prod-info">'+img+'<div><span class="n">'+x.n+'</span><span class="p">
-  }).join("")+"</section>").join("")});
-  const u=q.reduce((s,v)=>s+v,0), t=ALL.reduce((s,a,i)=>s+a.p*q[i],0);
-  $("#cant").textContent=u+(u===1?" producto":" productos");
-  $("#total").textContent="$"+money(t);
-}
-function sheet(){
-  const x=PR[cur];
-  $("#st").textContent=x.n;
-  $("#ss").textContent="$"+money(x.p)+" c/u · cantidad de cada sabor";
-  keepFocus($("#sb"),()=>{$("#sb").innerHTML=x.ix.map(k=>'<div class="row"><span class="n">'+ALL[k].f+'</span><div class="ctl"><button data-k="'+k+'" data-d="-1" aria-label="Quitar uno">−</button><input class="qty" type="number" min="0" step="1" inputmode="numeric" aria-label="Cantidad de '+ALL[k].f+'" data-qty="'+k+'" value="'+q[k]+'"><button data-k="'+k+'" data-d="1" aria-label="Agregar uno">+</button></div></div>').join("")});
-  $("#ok").textContent="Listo · "+count(x)+" quesos";
-}
-document.addEventListener("click",e=>{
-  const z=e.target.closest("img[data-zoom]");
-  if(z){$("#zimg").src=z.src;$("#zcap").textContent=z.dataset.zoom;$("#zoom").hidden=false;return}
-  if(e.target.closest("#zoom")){$("#zoom").hidden=true;return}
-  const b=e.target.closest("button[data-d],button[data-s]");
-  if(b){
-    if(b.dataset.s!==undefined){cur=+b.dataset.s;openerS=b.dataset.s;$("#ov").hidden=false;sheet();$("#ok").focus({preventScroll:true});return}
-    const k=+b.dataset.k;q[k]=Math.max(0,q[k]+(+b.dataset.d));clearMsg();
-    render();if(!$("#ov").hidden)sheet();return;
-  }
-  if(e.target.id==="ov"||e.target.id==="ok"||e.target.closest("#x")){closeSheet();return}
-});
-document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape")return;
-  if(!$("#zoom").hidden){$("#zoom").hidden=true;return}
-  if(!$("#ov").hidden)closeSheet();
-});
-function updateQty(el){
-  const k=+el.dataset.qty;
-  const value=Math.max(0,Math.floor(Number(el.value)||0));
-  q[k]=value;el.value=value;clearMsg();render();
-  if(!$("#ov").hidden)sheet();
-}
-document.addEventListener("change",e=>{
-  if(e.target.matches("input[data-qty]"))updateQty(e.target);
-});
-$("#nombre").addEventListener("input",clearMsg);
-$("#enviar").addEventListener("click",()=>{
-  const nombre=$("#nombre").value.trim(), msg=$("#msg");
-  if(!nombre){msg.textContent="Escribí tu nombre para que sepamos de quién es el pedido.";$("#nombre").focus();return}
-  if(!q.some(v=>v>0)){msg.textContent="Agregá al menos un producto al pedido.";return}
-  msg.textContent="";
-  let m="🧀 *PEDIDO - LA FÁBRICA*\n👤 Cliente: "+nombre+"\n--------------------------\n";
-  [...new Set(D.map(d=>d[0]))].forEach(c=>{
-    const l=ALL.map((a,i)=>({a,i})).filter(o=>o.a.c===c&&q[o.i]>0);
-    if(!l.length)return;
-    m+="\n*"+c.toUpperCase()+"*\n";
-    l.forEach(({a,i})=>{m+="• "+a.n+" x"+q[i]+" ($"+money(a.p*q[i])+")\n"});
-  });
-  m+="\n💰 *Total: $"+money(ALL.reduce((s,a,i)=>s+a.p*q[i],0))+"*";
-  const nota=$("#nota").value.trim();
-  if(nota)m+="\n\n📝 Nota: "+nota;
-  const a=document.createElement("a");
-  a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(m);
-  a.target="_blank";a.rel="noopener";
-  document.body.appendChild(a);a.click();a.remove();
-});
-render();
-</script>
-</body>
-</html>
-+money(x.p)+'</span>'+(x.desc?'<span class="desc">'+x.desc+'</span>':'')+'</div></div>'+ctl+'</div>';
+    return '<div class="row"><div class="prod-info">'+img+'<div><span class="n">'+x.n+'</span><span class="p">$'+money(x.p)+'</span>'+(x.desc?'<span class="desc">'+x.desc+'</span>':'')+'</div></div>'+ctl+'</div>';
   }).join("")+"</section>").join("")});
   const u=q.reduce((s,v)=>s+v,0), t=ALL.reduce((s,a,i)=>s+a.p*q[i],0);
   $("#cant").textContent=u+(u===1?" producto":" productos");
