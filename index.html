@@ -138,7 +138,7 @@ const IMG={"Criollitos": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 const ALL=[],PR=[];
 D.forEach(([c,n,p,s,desc])=>{
   const ix=[];
-  const g=c==="Salames";
+  const g=c==="Salames" && n!=="Mini mortadela";
   if(g){
     ["Picado fino","Picado grueso"].forEach(f=>{ix.push(ALL.length);ALL.push({n:n+" ("+f.toLowerCase()+")",f,p,c})});
   }else if(s) S.forEach(f=>{ix.push(ALL.length);ALL.push({n:n+" - "+f,f,p,c})});
