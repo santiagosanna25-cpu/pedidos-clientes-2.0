@@ -71,6 +71,7 @@ h2{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .help{margin:4px 0 18px;font:13px system-ui,sans-serif}
 .help summary{display:inline-block;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0}
 .help p{margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);line-height:1.45}
+.salame-options{display:flex;flex-direction:column;gap:7px;min-width:145px}.salame-option{display:flex;flex-direction:column;gap:3px}.salame-option small{font-size:11px;font-weight:700;color:var(--muted)}.salame-option .ctl{display:flex;align-items:center;gap:5px}
 </style>
 </head>
 <body>
@@ -137,9 +138,12 @@ const IMG={"Criollitos": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 const ALL=[],PR=[];
 D.forEach(([c,n,p,s,desc])=>{
   const ix=[];
-  if(s) S.forEach(f=>{ix.push(ALL.length);ALL.push({n:n+" - "+f,f,p,c})});
+  const g=c==="Salames";
+  if(g){
+    ["Picado fino","Picado grueso"].forEach(f=>{ix.push(ALL.length);ALL.push({n:n+" ("+f.toLowerCase()+")",f,p,c})});
+  }else if(s) S.forEach(f=>{ix.push(ALL.length);ALL.push({n:n+" - "+f,f,p,c})});
   else{ix.push(ALL.length);ALL.push({n,p,c})}
-  PR.push({c,n,p,s,ix,desc:desc||''});
+  PR.push({c,n,p,s,g,ix,desc:desc||''});
 });
 const q=ALL.map(()=>0);
 const $=s=>document.querySelector(s);
@@ -168,7 +172,9 @@ function render(){
   keepFocus($("#list"),()=>{$("#list").innerHTML=cats.map(c=>"<section><h2>"+c+"</h2>"+PR.map((x,i)=>{
     if(x.c!==c) return "";
     const n=count(x);
-    const ctl=x.s
+    const ctl=x.g
+      ?'<div class="salame-options">'+x.ix.map((k,j)=>'<div class="salame-option"><small>'+(j===0?'Picado fino':'Picado grueso')+'</small><div class="ctl"><button data-k="'+k+'" data-d="-1" aria-label="Quitar uno">−</button><input class="qty" type="number" min="0" step="1" inputmode="numeric" aria-label="Cantidad '+(j===0?'picado fino':'picado grueso')+' de '+x.n+'" data-qty="'+k+'" value="'+q[k]+'"><button data-k="'+k+'" data-d="1" aria-label="Agregar uno">+</button></div></div>').join("")+'</div>'
+      :x.s
       ?'<button class="sab'+(n?' on':'')+'" data-s="'+i+'">'+(n?n+" · Sabores":"Elegir sabores")+'</button>'
       :'<div class="ctl"><button data-k="'+x.ix[0]+'" data-d="-1" aria-label="Quitar uno">−</button><input class="qty" type="number" min="0" step="1" inputmode="numeric" aria-label="Cantidad de '+x.n+'" data-qty="'+x.ix[0]+'" value="'+n+'"><button data-k="'+x.ix[0]+'" data-d="1" aria-label="Agregar uno">+</button></div>';
     const src=IMG[x.n]||IMG[x.n.split(" - ")[0]];
