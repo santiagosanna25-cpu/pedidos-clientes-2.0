@@ -34,8 +34,8 @@ label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
 input,textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);font-family:system-ui,sans-serif}
 textarea{min-height:76px;resize:vertical}
 h2{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
-.prod-info{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px 12px;padding:14px 0;border-bottom:1px solid var(--border)}
+.prod-info{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1 1 100%}
 .prod-img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--surface-2);border:1px solid var(--border);cursor:zoom-in}
 .row .n{font-weight:700;font-size:17px;display:block}
 .row .p{display:block;font:15px system-ui,sans-serif;color:var(--muted);margin-top:2px}
@@ -67,7 +67,8 @@ h2{font-size:22px;margin:28px 0 8px;padding-bottom:6px;border-bottom:2px solid v
 .zoom small{color:rgba(255,255,255,.7);font:13px system-ui,sans-serif}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
 
-.row .desc{display:block;color:var(--muted);font:13px/1.35 system-ui,sans-serif;margin-top:4px;max-width:360px}
+.row .desc{display:block;color:var(--muted);font:13px/1.5 system-ui,sans-serif;margin-top:7px;max-width:none;overflow-wrap:anywhere}
+.row>.ctl,.row>.sab,.row>.salame-options{margin-left:auto}
 .help{margin:4px 0 18px;font:13px system-ui,sans-serif}
 .help summary{display:inline-block;color:var(--accent);text-decoration:underline;cursor:pointer;padding:4px 0}
 .help p{margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--muted);line-height:1.45}
